@@ -53,6 +53,8 @@ print_error() {
     echo -e "${RED}✗ $1${NC}"
 }
 
+# Only called from cleanup_docker (trap handler), which ShellCheck cannot see.
+# shellcheck disable=SC2329
 print_info() {
     echo -e "${CYAN}ℹ $1${NC}"
 }
@@ -194,6 +196,8 @@ run_e2e_tests() {
     fi
 }
 
+# Invoked via `trap cleanup_docker EXIT` in main.
+# shellcheck disable=SC2329
 cleanup_docker() {
     if [[ "$DOCKER_TESTS" == "true" ]]; then
         print_info "Cleaning up Docker resources..."
